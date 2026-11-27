@@ -1,120 +1,84 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+const artwork = {
+  feature:
+    'https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=2400&q=90',
+  objects:
+    'https://images.unsplash.com/photo-1564399579883-451a5d44ec08?auto=format&fit=crop&w=1400&q=85',
+  sketchbook:
+    'https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=1400&q=85',
+}
 
+function App() {
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+      <header className="site-header">
+        <a className="wordmark" href="#top" aria-label="Croemonia K. Vesey home">
+          Croemonia K. Vesey
+        </a>
+        <nav className="main-nav" aria-label="Main navigation">
+          <a href="#work">Work</a>
+          <a href="#objects">Objects</a>
+          <a href="#sketchbook">Sketchbook</a>
+          <a href="#about">About</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section className="featured-work" id="work" aria-label="Featured work">
+          <img
+            className="featured-image"
+            src={artwork.feature}
+            alt="Colorful painted portrait with expressive details"
+            fetchPriority="high"
+          />
+          <div className="image-caption">
+            <span>Work</span>
+            <span className="caption-divider">/</span>
+            <span>Selected work</span>
+          </div>
+        </section>
+
+        <section className="secondary-work" aria-label="More work">
+          <figure className="artwork-card" id="objects">
+            <img
+              src={artwork.objects}
+              alt="Artworks displayed in a quiet museum gallery"
+              loading="lazy"
+            />
+            <figcaption>
+              <span>Objects</span>
+              <span>View collection <span aria-hidden="true">↗</span></span>
+            </figcaption>
+          </figure>
+
+          <figure className="artwork-card" id="sketchbook">
+            <img
+              src={artwork.sketchbook}
+              alt="A painted pastoral landscape"
+              loading="lazy"
+            />
+            <figcaption>
+              <span>Sketchbook</span>
+              <span>View collection <span aria-hidden="true">↗</span></span>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section className="about-section" id="about">
+          <p className="eyebrow">The artist</p>
+          <h1>Croemonia K. Vesey</h1>
+          <p className="about-copy">
+            An evolving collection of paintings, objects, and studies.
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+        </section>
+      </main>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <footer className="site-footer">
+        <span>© {new Date().getFullYear()} Croemonia K. Vesey</span>
+        <span>Sample images shown for layout only.</span>
+        <a href="#top">Back to top ↑</a>
+      </footer>
     </>
   )
 }
